@@ -251,7 +251,7 @@ public class xw extends xh implements bbb<Message, Boolean>, PlayerMenuRight.a {
         this.c.init_ratio(Arrays.asList(resources.getStringArray(R.array.player_screen_ratio)), 3);
         ArrayList arrayList3 = new ArrayList(abd.speeds.length);
         for (float f3 : abd.speeds) {
-            arrayList3.add(String.valueOf(f3) + "x");
+            arrayList3.add(f3==0.01f?"逐帧":String.valueOf(f3) + "x");
         }
         this.c.init_speed(arrayList3, abd.get_speed_id(p()));
         this.c.init_mode(Arrays.asList(resources.getStringArray(R.array.player_mode)), abd.get_mode_id(p()));

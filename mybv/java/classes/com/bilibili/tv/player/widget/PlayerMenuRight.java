@@ -366,7 +366,8 @@ public class PlayerMenuRight extends aay<String> {
                 this.alpha_id = i2;
             }
             if (this.speed_list.indexOf(str) != -1) {
-                this.d.switch_speed(Float.valueOf(this.speed_list.get(i2).replace("x", "")).floatValue());
+                //this.d.switch_speed(Float.valueOf(this.speed_list.get(i2).replace("x", "")).floatValue());
+                this.d.switch_speed(abd.speeds[i2]);
                 i3 = this.speed_id;
                 this.speed_id = i2;
             }

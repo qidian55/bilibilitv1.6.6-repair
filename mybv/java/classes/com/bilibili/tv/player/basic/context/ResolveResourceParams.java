@@ -151,7 +151,7 @@ public class ResolveResourceParams implements Parcelable, Serializable {
             Future<JSONArray> future = threadPool.submit(new Callable<JSONArray>() {
                 @Override
                 public JSONArray call() {
-                    return ((JsonResponse) pz.a(new qa.a(JsonResponse.class).a("https://bsbsb.top/api/skipSegments").a(true).b("videoID", String.valueOf(ResolveResourceParams.this.mBvid)).b("categories",new JSONArray(BiliFilter.skip_categories).toString()).b("actionType","skip").a(new qb()).a(), "GET")).result2();
+                    return ((JsonResponse) pz.a(new qa.a(JsonResponse.class).a("https://bsb.prts.cc/api/skipSegments").a(true).b("videoID", String.valueOf(ResolveResourceParams.this.mBvid)).b("categories",new JSONArray(BiliFilter.skip_categories).toString()).b("actionType","skip").a(new bl.qd2()).a(), "GET")).result2();
                 }
             });
             try{

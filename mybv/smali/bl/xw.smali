@@ -349,67 +349,84 @@
     invoke-virtual {v1, v3, v4}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->init_ratio(Ljava/util/List;I)V
 
     .line 252
-    new-instance v1, Ljava/util/ArrayList;
+    new-instance v3, Ljava/util/ArrayList;
 
-    sget-object v3, Lbl/abd;->speeds:[F
+    sget-object v1, Lbl/abd;->speeds:[F
 
-    array-length v3, v3
+    array-length v1, v1
 
-    invoke-direct {v1, v3}, Ljava/util/ArrayList;-><init>(I)V
+    invoke-direct {v3, v1}, Ljava/util/ArrayList;-><init>(I)V
 
     .line 253
-    sget-object v3, Lbl/abd;->speeds:[F
+    sget-object v4, Lbl/abd;->speeds:[F
 
-    array-length v4, v3
+    array-length v5, v4
 
-    :goto_f9
-    if-ge v0, v4, :cond_11a
+    move v1, v0
 
-    aget v5, v3, v0
+    :goto_fa
+    if-ge v1, v5, :cond_126
+
+    aget v0, v4, v1
 
     .line 254
+    const v6, 0x3c23d70a    # 0.01f
+
+    cmpl-float v6, v0, v6
+
+    if-nez v6, :cond_10e
+
+    const-string v0, "\u9010\u5e27"
+
+    :goto_107
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 253
+    add-int/lit8 v0, v1, 0x1
+
+    move v1, v0
+
+    goto :goto_fa
+
+    .line 254
+    :cond_10e
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-static {v5}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
+    invoke-static {v0}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v0
 
-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v0
 
     const-string v6, "x"
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v0
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v0
 
-    invoke-virtual {v1, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 253
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_f9
+    goto :goto_107
 
     .line 256
-    :cond_11a
+    :cond_126
     iget-object v0, p0, Lbl/xw;->c:Lcom/bilibili/tv/player/widget/PlayerMenuRight;
 
     invoke-virtual {p0}, Lbl/xw;->p()Landroid/content/Context;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-static {v3}, Lbl/abd;->get_speed_id(Landroid/content/Context;)I
+    invoke-static {v1}, Lbl/abd;->get_speed_id(Landroid/content/Context;)I
 
-    move-result v3
+    move-result v1
 
-    invoke-virtual {v0, v1, v3}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->init_speed(Ljava/util/List;I)V
+    invoke-virtual {v0, v3, v1}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->init_speed(Ljava/util/List;I)V
 
     .line 257
     iget-object v0, p0, Lbl/xw;->c:Lcom/bilibili/tv/player/widget/PlayerMenuRight;

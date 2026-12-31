@@ -438,14 +438,14 @@
     .locals 1
 
     .prologue
-    .line 398
+    .line 399
     packed-switch p1, :pswitch_data_14
 
-    .line 409
+    .line 410
     :goto_3
     return-void
 
-    .line 400
+    .line 401
     :pswitch_4
     const/4 v0, 0x2
 
@@ -453,7 +453,7 @@
 
     goto :goto_3
 
-    .line 403
+    .line 404
     :pswitch_9
     const/4 v0, 0x1
 
@@ -461,7 +461,7 @@
 
     goto :goto_3
 
-    .line 406
+    .line 407
     :pswitch_e
     const/4 v0, 0x3
 
@@ -469,7 +469,7 @@
 
     goto :goto_3
 
-    .line 398
+    .line 399
     nop
 
     :pswitch_data_14
@@ -484,7 +484,7 @@
     .locals 1
 
     .prologue
-    .line 394
+    .line 395
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->main_list:Ljava/util/List;
 
     if-eqz v0, :cond_10
@@ -600,7 +600,7 @@
     .locals 2
 
     .prologue
-    .line 510
+    .line 511
     const/4 v0, 0x1
 
     iget v1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->q:I
@@ -609,19 +609,19 @@
 
     move-result-object v0
 
-    .line 511
+    .line 512
     if-eqz v0, :cond_d
 
-    .line 512
+    .line 513
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setSelected(Z)V
 
-    .line 514
+    .line 515
     :cond_d
     invoke-super {p0}, Lbl/aay;->a()V
 
-    .line 515
+    .line 516
     return-void
 .end method
 
@@ -743,14 +743,14 @@
     .locals 1
 
     .prologue
-    .line 631
+    .line 632
     new-instance v0, Lbl/aav;
 
     invoke-direct {v0, p0, p1, p2}, Lbl/aav;-><init>(Lcom/bilibili/tv/player/widget/PlayerMenuRight;II)V
 
     invoke-virtual {p0, v0, p3, p4}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 632
+    .line 633
     return-void
 .end method
 
@@ -1173,27 +1173,27 @@
     .locals 2
 
     .prologue
-    .line 518
+    .line 519
     invoke-direct {p0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->f()Z
 
     move-result v0
 
     if-eqz v0, :cond_7
 
-    .line 568
+    .line 569
     :goto_6
     return-void
 
-    .line 521
+    .line 522
     :cond_7
     if-eqz p1, :cond_34
 
-    .line 522
+    .line 523
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->a:Landroid/view/animation/Animation;
 
     if-nez v0, :cond_24
 
-    .line 523
+    .line 524
     invoke-virtual {p0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1206,7 +1206,7 @@
 
     iput-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->a:Landroid/view/animation/Animation;
 
-    .line 524
+    .line 525
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->a:Landroid/view/animation/Animation;
 
     new-instance v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight$5;
@@ -1215,34 +1215,34 @@
 
     invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
-    .line 540
+    .line 541
     :cond_24
     invoke-virtual {p0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->c()V
 
-    .line 541
+    .line 542
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->setVisibility(I)V
 
-    .line 542
+    .line 543
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->a:Landroid/view/animation/Animation;
 
     invoke-virtual {p0, v0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 543
+    .line 544
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->c:Z
 
     goto :goto_6
 
-    .line 546
+    .line 547
     :cond_34
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->b:Landroid/view/animation/Animation;
 
     if-nez v0, :cond_4f
 
-    .line 547
+    .line 548
     invoke-virtual {p0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -1255,7 +1255,7 @@
 
     iput-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->b:Landroid/view/animation/Animation;
 
-    .line 548
+    .line 549
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->b:Landroid/view/animation/Animation;
 
     new-instance v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight$6;
@@ -1264,18 +1264,18 @@
 
     invoke-virtual {v0, v1}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
 
-    .line 565
+    .line 566
     :cond_4f
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->b:Landroid/view/animation/Animation;
 
     invoke-virtual {v0}, Landroid/view/animation/Animation;->cancel()V
 
-    .line 566
+    .line 567
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->b:Landroid/view/animation/Animation;
 
     invoke-virtual {p0, v0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->startAnimation(Landroid/view/animation/Animation;)V
 
-    .line 567
+    .line 568
     invoke-static {p0}, Lbl/aap;->b(Landroid/view/View;)V
 
     goto :goto_6
@@ -1285,77 +1285,77 @@
     .locals 3
 
     .prologue
-    .line 417
+    .line 418
     invoke-super {p0, p1, p2}, Lbl/aay;->a(II)Z
 
     move-result v1
 
-    .line 418
+    .line 419
     packed-switch p2, :pswitch_data_26
 
-    .line 444
+    .line 445
     :pswitch_7
     const/4 v0, 0x0
 
-    .line 447
+    .line 448
     :goto_8
     add-int/lit8 v2, p1, 0x1
 
     invoke-virtual {p0, v2, v0}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->e(II)V
 
-    .line 448
+    .line 449
     return v1
 
-    .line 420
+    .line 421
     :pswitch_e
     iget v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_id:I
 
     goto :goto_8
 
-    .line 423
+    .line 424
     :pswitch_11
     const/4 v0, 0x1
 
-    .line 424
+    .line 425
     goto :goto_8
 
-    .line 426
+    .line 427
     :pswitch_13
     iget v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->ratio_id:I
 
     goto :goto_8
 
-    .line 429
+    .line 430
     :pswitch_16
     iget v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->size_id:I
 
     goto :goto_8
 
-    .line 432
+    .line 433
     :pswitch_19
     iget v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->alpha_id:I
 
     goto :goto_8
 
-    .line 435
+    .line 436
     :pswitch_1c
     sget v0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_id:I
 
     goto :goto_8
 
-    .line 438
+    .line 439
     :pswitch_1f
     sget v0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_id:I
 
     goto :goto_8
 
-    .line 441
+    .line 442
     :pswitch_22
     sget v0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_id:I
 
     goto :goto_8
 
-    .line 418
+    .line 419
     nop
 
     :pswitch_data_26
@@ -1437,7 +1437,7 @@
     .line 290
     const/4 v1, 0x1
 
-    .line 390
+    .line 391
     :goto_1a
     return v1
 
@@ -1450,7 +1450,7 @@
     .line 293
     const/4 v1, 0x0
 
-    .line 383
+    .line 384
     :cond_20
     :goto_20
     move-object/from16 v0, p4
@@ -1461,10 +1461,10 @@
 
     check-cast v1, Landroid/widget/TextView;
 
-    .line 384
+    .line 385
     if-eqz v1, :cond_35
 
-    .line 385
+    .line 386
     invoke-virtual {v1}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
 
     move-result-object v1
@@ -1477,13 +1477,13 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
 
-    .line 387
+    .line 388
     :cond_35
     instance-of v1, p3, Landroid/widget/TextView;
 
     if-eqz v1, :cond_47
 
-    .line 388
+    .line 389
     check-cast p3, Landroid/widget/TextView;
 
     invoke-virtual {p3}, Landroid/widget/TextView;->getCompoundDrawables()[Landroid/graphics/drawable/Drawable;
@@ -1498,7 +1498,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/Drawable;->setAlpha(I)V
 
-    .line 390
+    .line 391
     :cond_47
     const/4 v1, 0x1
 
@@ -1581,7 +1581,7 @@
     if-eq v2, v3, :cond_1fc
 
     .line 313
-    packed-switch p2, :pswitch_data_2c8
+    packed-switch p2, :pswitch_data_2b4
 
     .line 334
     sget-object v2, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_valid_list:[Z
@@ -1648,7 +1648,7 @@
 
     aget-boolean v1, v1, v3
 
-    if-eqz v1, :cond_2c4
+    if-eqz v1, :cond_2b0
 
     iget v1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_type:I
 
@@ -2222,45 +2222,25 @@
 
     const/4 v3, -0x1
 
-    if-eq v2, v3, :cond_29f
-
-    .line 369
-    iget-object v2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->d:Lcom/bilibili/tv/player/widget/PlayerMenuRight$a;
-
-    iget-object v1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_list:Ljava/util/List;
-
-    invoke-interface {v1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/String;
-
-    const-string v3, "x"
-
-    const-string v4, ""
-
-    invoke-virtual {v1, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(Ljava/lang/String;)Ljava/lang/Float;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
-
-    move-result v1
-
-    invoke-interface {v2, v1}, Lcom/bilibili/tv/player/widget/PlayerMenuRight$a;->switch_speed(F)V
+    if-eq v2, v3, :cond_28b
 
     .line 370
-    sget v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_id:I
+    iget-object v1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->d:Lcom/bilibili/tv/player/widget/PlayerMenuRight$a;
+
+    sget-object v2, Lbl/abd;->speeds:[F
+
+    aget v2, v2, p2
+
+    invoke-interface {v1, v2}, Lcom/bilibili/tv/player/widget/PlayerMenuRight$a;->switch_speed(F)V
 
     .line 371
+    sget v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_id:I
+
+    .line 372
     sput p2, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_id:I
 
-    .line 373
-    :cond_29f
+    .line 374
+    :cond_28b
     iget-object v2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_list:Ljava/util/List;
 
     move-object/from16 v0, p5
@@ -2271,16 +2251,16 @@
 
     const/4 v3, -0x1
 
-    if-eq v2, v3, :cond_2ae
-
-    .line 374
-    sget v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_id:I
+    if-eq v2, v3, :cond_29a
 
     .line 375
+    sget v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_id:I
+
+    .line 376
     sput p2, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_id:I
 
-    .line 377
-    :cond_2ae
+    .line 378
+    :cond_29a
     iget-object v2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_list:Ljava/util/List;
 
     move-object/from16 v0, p5
@@ -2293,20 +2273,20 @@
 
     if-eq v2, v3, :cond_20
 
-    .line 378
+    .line 379
     sget v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_id:I
 
-    .line 379
+    .line 380
     sput p2, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_id:I
 
-    .line 380
+    .line 381
     iget-object v2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->d:Lcom/bilibili/tv/player/widget/PlayerMenuRight$a;
 
     invoke-interface {v2}, Lcom/bilibili/tv/player/widget/PlayerMenuRight$a;->refresh_subtitle()V
 
     goto/16 :goto_20
 
-    :cond_2c4
+    :cond_2b0
     move v1, v2
 
     goto/16 :goto_c1
@@ -2314,7 +2294,7 @@
     .line 313
     nop
 
-    :pswitch_data_2c8
+    :pswitch_data_2b4
     .packed-switch 0x0
         :pswitch_d3
         :pswitch_102
@@ -2490,23 +2470,23 @@
 
     const/4 v0, 0x0
 
-    .line 455
+    .line 456
     if-le p1, v1, :cond_5
 
-    .line 504
+    .line 505
     :goto_4
     return-object v0
 
-    .line 458
+    .line 459
     :cond_5
     if-ge p1, v1, :cond_a
 
-    .line 459
+    .line 460
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->main_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 461
+    .line 462
     :cond_a
     iget-object v1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->f:Ljava/lang/String;
 
@@ -2516,90 +2496,90 @@
 
     if-eqz v1, :cond_31
 
-    .line 462
+    .line 463
     packed-switch p2, :pswitch_data_3e
 
     goto :goto_4
 
-    .line 464
+    .line 465
     :pswitch_16
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 467
+    .line 468
     :pswitch_19
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 470
+    .line 471
     :pswitch_1c
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->ratio_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 473
+    .line 474
     :pswitch_1f
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->adjust_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 476
+    .line 477
     :pswitch_22
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->size_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 479
+    .line 480
     :pswitch_25
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->alpha_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 482
+    .line 483
     :pswitch_28
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 485
+    .line 486
     :pswitch_2b
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 488
+    .line 489
     :pswitch_2e
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 495
+    .line 496
     :cond_31
     packed-switch p2, :pswitch_data_54
 
     goto :goto_4
 
-    .line 500
+    .line 501
     :pswitch_35
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 502
+    .line 503
     :pswitch_38
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 504
+    .line 505
     :pswitch_3b
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->ratio_list:Ljava/util/List;
 
     goto :goto_4
 
-    .line 462
+    .line 463
     :pswitch_data_3e
     .packed-switch 0x0
         :pswitch_16
@@ -2613,7 +2593,7 @@
         :pswitch_2e
     .end packed-switch
 
-    .line 495
+    .line 496
     :pswitch_data_54
     .packed-switch 0x1
         :pswitch_35
@@ -2648,10 +2628,10 @@
     .end annotation
 
     .prologue
-    .line 585
+    .line 586
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->main_list:Ljava/util/List;
 
-    .line 586
+    .line 587
     return-void
 .end method
 
@@ -2661,43 +2641,43 @@
     .prologue
     const/4 v1, 0x2
 
-    .line 635
+    .line 636
     packed-switch p1, :pswitch_data_1a
 
-    .line 651
+    .line 652
     :cond_4
     :goto_4
     return-void
 
-    .line 637
+    .line 638
     :pswitch_5
     iget v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_id:I
 
     if-eq v0, p2, :cond_4
 
-    .line 638
+    .line 639
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_id:I
 
-    .line 639
+    .line 640
     invoke-virtual {p0, v1}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->c(I)V
 
     goto :goto_4
 
-    .line 644
+    .line 645
     :pswitch_f
     iget v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_type:I
 
     if-eq v0, p2, :cond_4
 
-    .line 645
+    .line 646
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_type:I
 
-    .line 646
+    .line 647
     invoke-virtual {p0, v1}, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->c(I)V
 
     goto :goto_4
 
-    .line 635
+    .line 636
     nop
 
     :pswitch_data_1a
@@ -2753,13 +2733,13 @@
     .end annotation
 
     .prologue
-    .line 601
+    .line 602
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->alpha_list:Ljava/util/List;
 
-    .line 602
+    .line 603
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->alpha_id:I
 
-    .line 603
+    .line 604
     return-void
 .end method
 
@@ -2776,7 +2756,7 @@
     .end annotation
 
     .prologue
-    .line 589
+    .line 590
     const/4 v1, 0x0
 
     if-lez p2, :cond_26
@@ -2786,7 +2766,7 @@
     :goto_5
     invoke-interface {p1, v1, v0}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 590
+    .line 591
     const/4 v0, 0x1
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2811,16 +2791,16 @@
 
     invoke-interface {p1, v0, v1}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 591
+    .line 592
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_list:Ljava/util/List;
 
-    .line 592
+    .line 593
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->danmaku_type:I
 
-    .line 593
+    .line 594
     return-void
 
-    .line 589
+    .line 590
     :cond_26
     const-string v0, "\u5f39\u5e55\u5173"
 
@@ -2840,13 +2820,13 @@
     .end annotation
 
     .prologue
-    .line 616
+    .line 617
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_list:Ljava/util/List;
 
-    .line 617
+    .line 618
     sput p2, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->mode_id:I
 
-    .line 618
+    .line 619
     return-void
 .end method
 
@@ -2863,13 +2843,13 @@
     .end annotation
 
     .prologue
-    .line 580
+    .line 581
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_list:Ljava/util/List;
 
-    .line 581
+    .line 582
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->quality_id:I
 
-    .line 582
+    .line 583
     return-void
 .end method
 
@@ -2886,13 +2866,13 @@
     .end annotation
 
     .prologue
-    .line 606
+    .line 607
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->ratio_list:Ljava/util/List;
 
-    .line 607
+    .line 608
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->ratio_id:I
 
-    .line 608
+    .line 609
     return-void
 .end method
 
@@ -2909,13 +2889,13 @@
     .end annotation
 
     .prologue
-    .line 596
+    .line 597
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->size_list:Ljava/util/List;
 
-    .line 597
+    .line 598
     iput p2, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->size_id:I
 
-    .line 598
+    .line 599
     return-void
 .end method
 
@@ -2932,13 +2912,13 @@
     .end annotation
 
     .prologue
-    .line 611
+    .line 612
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_list:Ljava/util/List;
 
-    .line 612
+    .line 613
     sput p2, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->speed_id:I
 
-    .line 613
+    .line 614
     return-void
 .end method
 
@@ -2948,30 +2928,30 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 621
+    .line 622
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_list:Ljava/util/List;
 
-    .line 622
+    .line 623
     iget-object v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_list:Ljava/util/List;
 
     const-string v2, "\u5173\u95ed\u5b57\u5e55"
 
     invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 623
+    .line 624
     if-nez p1, :cond_14
 
     sput v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_id:I
 
-    .line 628
+    .line 629
     :goto_13
     return-void
 
-    .line 624
+    .line 625
     :cond_14
     const-string v0, "subtitles"
 
@@ -2981,7 +2961,7 @@
 
     move v0, v1
 
-    .line 625
+    .line 626
     :goto_1b
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
@@ -3007,7 +2987,7 @@
 
     goto :goto_1b
 
-    .line 626
+    .line 627
     :cond_33
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
@@ -3039,7 +3019,7 @@
 
     goto :goto_13
 
-    .line 627
+    .line 628
     :cond_4f
     sput v1, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->subtitle_id:I
 
@@ -3050,7 +3030,7 @@
     .locals 1
 
     .prologue
-    .line 572
+    .line 573
     iget-boolean v0, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->c:Z
 
     return v0
@@ -3060,10 +3040,10 @@
     .locals 0
 
     .prologue
-    .line 576
+    .line 577
     iput-object p1, p0, Lcom/bilibili/tv/player/widget/PlayerMenuRight;->f:Ljava/lang/String;
 
-    .line 577
+    .line 578
     return-void
 .end method
 

@@ -74,7 +74,7 @@
 
     invoke-direct {v0, v1}, Lbl/qa$a;-><init>(Ljava/lang/Class;)V
 
-    const-string v1, "https://bsbsb.top/api/skipSegments"
+    const-string v1, "https://bsb.prts.cc/api/skipSegments"
 
     invoke-virtual {v0, v1}, Lbl/qa$a;->a(Ljava/lang/String;)Lbl/qa$a;
 
@@ -124,9 +124,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lbl/qb;
+    new-instance v1, Lbl/qd2;
 
-    invoke-direct {v1}, Lbl/qb;-><init>()V
+    invoke-direct {v1}, Lbl/qd2;-><init>()V
 
     invoke-virtual {v0, v1}, Lbl/qa$a;->a(Lbl/qf;)Lbl/qa$a;
 
