@@ -106,7 +106,7 @@
     invoke-static {p1, p3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     .line 2999
-    invoke-static {p2}, Ltv/danmaku/ijk/media/player/IjkCodecHelper;->getBestCodecName(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p2}, Ltv/danmaku/videoplayer/core/media/ijk/IjkCodecHelper;->getBestCodecName(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 

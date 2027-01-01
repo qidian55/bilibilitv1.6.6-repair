@@ -18,6 +18,7 @@ public class VideoViewParams {
     public static String CloestURL(String url,JSONObject dash){
         JSONArray videos=dash.optJSONArray("video");
         JSONArray audios=dash.optJSONArray("audio");
+        if (audios == null) audios = new JSONArray();
         String[] info=url.split("\\?")[0].split("/");
         String name=info[info.length-1];
         for(int i=0;i<videos.length();i++){
@@ -50,14 +51,16 @@ public class VideoViewParams {
     public static Bundle toBundleData(JSONObject dash) {
         Bundle bundle = new Bundle();
         JSONArray audios=dash.optJSONArray("audio");
+        if (audios == null) audios = new JSONArray();
         if(dash.optJSONObject("dolby")!=null&&dash.optJSONObject("dolby").optJSONObject("audio")!=null)audios.put(dash.optJSONObject("dolby").optJSONObject("audio"));
         if(dash.optJSONObject("flac")!=null&&dash.optJSONObject("flac").optJSONObject("audio")!=null)audios.put(dash.optJSONObject("flac").optJSONObject("audio"));
         bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_AUDIO, filterData(-1, false, audios));
-        //bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_VIDEO_264, filterData(7, true, dash.optJSONArray("video")));
-        if("video/hevc".equals(afo.prefect_codec))bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_VIDEO_264, filterData(12, true, dash.optJSONArray("video")));
-        else if("video/av01".equals(afo.prefect_codec))bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_VIDEO_264, filterData(13, true, dash.optJSONArray("video")));
-        else bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_VIDEO_264, filterData(7, true, dash.optJSONArray("video")));
-        //bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_VIDEO_265, filterData(12, false, dash.optJSONArray("video")));
+        int codec = 7;
+        if (bl.abd.h(com.bilibili.tv.MainApplication.a()) == 2) {
+            if ("video/hevc".equals(afo.prefect_codec)) codec = 12;
+            else if ("video/av01".equals(afo.prefect_codec)) codec = 13;
+        }
+        bundle.putBundle(IjkMediaMeta.IJKM_DASH_KEY_VIDEO_264, filterData(codec, true, dash.optJSONArray("video")));
         return bundle;
     }
 
@@ -68,7 +71,7 @@ public class VideoViewParams {
         Bundle bundle4 = new Bundle();
         Bundle bundle5 = new Bundle();
         Set<Integer> Ids = new HashSet<Integer>();
-        for (int i=0;i<list.length();i++) {
+        for (int i=0;list != null && i<list.length();i++) {
             JSONObject dashMediaIndex = list.optJSONObject(i);
             //if (dashMediaIndex != null && (num == -1 || num == dashMediaIndex.optInt("codecid") || (z && dashMediaIndex.optInt("codecid") == 0) || dashMediaIndex.optInt("id") > 120)) {
             if (dashMediaIndex != null) {

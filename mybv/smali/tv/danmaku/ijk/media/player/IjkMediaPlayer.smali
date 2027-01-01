@@ -245,6 +245,7 @@
 
 
 # instance fields
+.field public ijkDecodeMode:I
 .field private mClient:Ltv/danmaku/ijk/media/player/IjkMediaPlayer$IjkMediaPlayerBinder;
 
 .field private mDataSource:Ljava/lang/String;
@@ -5582,6 +5583,39 @@
 
     .line 1513
     :cond_0
+    # Apply the effective mode after DASH configuration and before native prepare.
+    iget v0, p0, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->ijkDecodeMode:I
+    if-nez v0, :j_has_config
+    invoke-static {}, Lcom/bilibili/tv/MainApplication;->a()Lcom/bilibili/tv/MainApplication;
+    move-result-object v0
+    invoke-static {v0}, Lbl/abd;->h(Landroid/content/Context;)I
+    move-result v0
+    :j_has_config
+
+    const/4 v1, 0x3
+    if-ne v0, v1, :j_normal
+    const/4 v0, 0x4
+    const-wide/16 v2, 0x0
+    const-string v1, "mediacodec"
+    invoke-virtual {p0, v0, v1, v2, v3}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setOption(ILjava/lang/String;J)V
+    const-string v1, "mediacodec-all-videos"
+    invoke-virtual {p0, v0, v1, v2, v3}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setOption(ILjava/lang/String;J)V
+    const-string v1, "mediacodec-avc"
+    invoke-virtual {p0, v0, v1, v2, v3}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setOption(ILjava/lang/String;J)V
+    const-string v1, "mediacodec-hevc"
+    invoke-virtual {p0, v0, v1, v2, v3}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setOption(ILjava/lang/String;J)V
+    const-string v1, "overlay-format"
+    const-string v2, "fcc-rv32"
+    invoke-virtual {p0, v0, v1, v2}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setOption(ILjava/lang/String;Ljava/lang/String;)V
+    goto :j_done
+    :j_normal
+    const/4 v1, 0x2
+    if-ne v0, v1, :j_done
+    const/4 v0, 0x4
+    const-wide/16 v2, 0x1
+    const-string v1, "mediacodec-all-videos"
+    invoke-virtual {p0, v0, v1, v2, v3}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->setOption(ILjava/lang/String;J)V
+    :j_done
     sget-object v0, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->TAG:Ljava/lang/String;
 
     const-string v1, "prepareAsync enter"

@@ -148,8 +148,13 @@ public class IjkMediaCodecInfo {
         name = name.toLowerCase(Locale.US);
         int rank = RANK_NO_SENSE;
         Integer knownRank = getKnownCodecList().get(codecInfo.getName());
-        if (knownRank != null) {
+        if (name.endsWith(".secure")) return null;
+        if (name.equalsIgnoreCase(bl.afo.prefect_decoder)) {
+            rank = RANK_MAX;
+        } else if (knownRank != null) {
             rank = knownRank;
+        } else if (name.startsWith("c2.mtk.")) {
+            rank = RANK_TESTED;
         } else if (!name.startsWith("omx.")) {
             rank = RANK_NON_STANDARD;
         } else if (name.startsWith("omx.pv")) {
