@@ -9,13 +9,14 @@ import com.bilibili.tv.R;
 import com.bilibili.tv.widget.DrawFrameLayout;
 
 import java.util.*;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
+import android.app.Dialog;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
 import com.bilibili.tv.MainApplication;
 import com.bilibili.tv.widget.ShadowTextView;
-import tv.danmaku.videoplayer.core.media.ijk.IjkMediaCodecInfo;
 
 /* compiled from: BL */
 /* loaded from: classes.dex */
@@ -94,47 +95,87 @@ public final class afo extends adw implements View.OnFocusChangeListener, View.O
             afo.this.c.setBackgroundResource(R.drawable.shape_rectangle_trans_with_12corner_white_10);
             afo.this.d.setBackgroundResource(R.drawable.shape_rectangle_trans_with_12corner_white_50);
         }
-        if(view == this.codec_button){
-            List<String> tmp_codecs = new ArrayList<String>();
-            tmp_codecs.add("无");
-            List<String> show_decoders = new ArrayList<String>();
-            show_decoders.add("无");
-            for(int i=0;i<MediaCodecList.getCodecCount();i++){
-                MediaCodecInfo info = MediaCodecList.getCodecInfoAt(i);
-                if(!info.isEncoder()){
-                    String[] types = info.getSupportedTypes();
-                    for(int j=0;j<types.length;j++)
-                        if(this.supported_codecs.contains(types[j])){
-                            tmp_codecs.add(types[j]);
-                            show_decoders.add(info.getName());
+        if (view == codec_button && getActivity() != null) {
+            showDecoderPicker(getActivity());
+        }
+    }
+
+    // Some TV framework dialogs display an empty ListView even with a populated adapter.
+    private void showDecoderPicker(Context context) {
+        final Map<String, String> options = new LinkedHashMap<>();
+        options.put("自动", null);
+        if (android.os.Build.VERSION.SDK_INT >= 16) {
+            int count = 0;
+            try {
+                count = MediaCodecList.getCodecCount();
+            } catch (RuntimeException ignored) {
+                // Keep the reset option available if the codec service is down.
+            }
+            for (int i = 0; i < count; i++) {
+                try {
+                    MediaCodecInfo info = MediaCodecList.getCodecInfoAt(i);
+                    String name = info.getName();
+                    if (info.isEncoder() || name.endsWith(".secure")) continue;
+                    for (String type : info.getSupportedTypes()) {
+                        if (supported_codecs.contains(type)) {
+                            options.put(name, type);
+                            break;
                         }
+                    }
+                } catch (RuntimeException ignored) {
+                    // A broken vendor entry should not hide the other decoders.
                 }
             }
-            AlertDialog dialog = new AlertDialog.Builder(getContext())
-                .setItems(show_decoders.toArray(new String[0]), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        Map<String, Integer> sKnownCodecList = IjkMediaCodecInfo.getKnownCodecList();
-                        Iterator<Map.Entry<String, Integer>> iterator = sKnownCodecList.entrySet().iterator();
-                        while (iterator.hasNext()) {
-                            Map.Entry<String, Integer> entry = iterator.next();
-                            if (entry.getValue()==IjkMediaCodecInfo.RANK_MAX)iterator.remove();
-                        }
-                        if(which>1){
-                            afo.prefect_codec = tmp_codecs.get(which);
-                            afo.prefect_decoder = show_decoders.get(which);
-                            sKnownCodecList.put(afo.prefect_decoder, IjkMediaCodecInfo.RANK_MAX);
-                        }else{
-                            afo.prefect_codec = null;
-                            afo.prefect_decoder = null;
-                        }
-                        abd.set_personal_config(MainApplication.a(), "prefect_codec", afo.prefect_codec);
-                        abd.set_personal_config(MainApplication.a(), "prefect_decoder", afo.prefect_decoder);
-                        ((ShadowTextView)((ViewGroup)afo.this.codec_button).getChildAt(0)).setText(show_decoders.get(which));
-                    }
-                }).create();
-            dialog.show();
         }
+
+        final Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        ScrollView scroll = new ScrollView(context);
+        LinearLayout rows = new LinearLayout(context);
+        rows.setOrientation(LinearLayout.VERTICAL);
+        rows.setBackgroundColor(0xff212732);
+        int pad = Math.round(14 * context.getResources().getDisplayMetrics().density);
+        rows.setPadding(pad, pad, pad, pad);
+        scroll.addView(rows);
+        dialog.setContentView(scroll);
+        TextView title = new TextView(context);
+        title.setText("偏好视频解码器 · IJK 硬解");
+        title.setTextColor(0xffcbd5ee);
+        title.setTextSize(17);
+        title.setPadding(pad, pad, pad, pad);
+        rows.addView(title);
+        String current = options.containsKey(prefect_decoder) ? prefect_decoder : "自动";
+        View selected = null;
+        for (final String name : options.keySet()) {
+            TextView row = new TextView(context);
+            row.setText((name.equals(current) ? "●   " : "○   ") + name);
+            row.setTextColor(0xffffffff);
+            row.setTextSize(17);
+            row.setPadding(pad, pad, pad, pad);
+            row.setFocusable(true);
+            row.setFocusableInTouchMode(true);
+            row.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+                @Override public void onFocusChange(View v, boolean focused) {
+                    v.setBackgroundColor(focused ? 0xffd53664 : 0xff212732);
+                }
+            });
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    prefect_codec = options.get(name);
+                    prefect_decoder = prefect_codec == null ? null : name;
+                    abd.set_personal_config(MainApplication.a(), "prefect_codec", prefect_codec);
+                    abd.set_personal_config(MainApplication.a(), "prefect_decoder", prefect_decoder);
+                    ((ShadowTextView) codec_button.getChildAt(0)).setText(name);
+                    dialog.dismiss();
+                }
+            });
+            rows.addView(row, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (name.equals(current)) selected = row;
+        }
+        dialog.show();
+        dialog.getWindow().setLayout(context.getResources().getDisplayMetrics().widthPixels * 3 / 5,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (selected != null) selected.requestFocus();
     }
 
     public final boolean a() {

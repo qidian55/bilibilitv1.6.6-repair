@@ -28,10 +28,10 @@ public class aaj {
                 playerParams.mVideoParams.mCodecMode = 3;
                 break;
             case 2:
-                playerParams.mVideoParams.mCodecMode = 2;
+                playerParams.mVideoParams.mCodecMode = 0; // xd selects IJK MediaCodec for mode 0
                 break;
             case 3:
-                playerParams.mVideoParams.mCodecMode = 0;
+                playerParams.mVideoParams.mCodecMode = 2; // IJK software
                 break;
         }
         playerParams.mVideoParams.mEnableOpenSLES = aam.b;

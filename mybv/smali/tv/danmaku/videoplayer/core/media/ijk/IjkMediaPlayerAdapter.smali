@@ -867,6 +867,19 @@
 
     invoke-direct {v6, v7, v1}, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;-><init>(Ltv/danmaku/ijk/media/player/IjkLibLoader;Landroid/content/Context;)V
 
+    iget v7, v2, Ltv/danmaku/videoplayer/core/media/resource/PlayerConfig;->mRetryCount:I
+    if-gtz v7, :decode_retry
+    invoke-static {v1}, Lbl/abd;->h(Landroid/content/Context;)I
+    move-result v7
+    const/4 v8, 0x2
+    if-ne v7, v8, :decode_no_hw
+    const/4 v7, 0x1
+    goto :decode_mode
+    :decode_no_hw
+    const/4 v7, 0x0
+    :decode_mode
+    iput-boolean v7, v2, Ltv/danmaku/videoplayer/core/media/resource/PlayerConfig;->mUseIJKMediaCodec:Z
+    :decode_retry
     .line 254
     new-instance v7, Ltv/danmaku/videoplayer/core/media/ijk/IjkMediaPlayerTrackerHelp;
 
@@ -1140,6 +1153,13 @@
 
     iput-boolean v1, v0, Ltv/danmaku/videoplayer/core/media/ijk/IjkMediaPlayerAdapter;->mUseIjkMediaCodec:Z
 
+    if-eqz v1, :decode_s
+    const/4 v1, 0x2
+    goto :decode_save
+    :decode_s
+    const/4 v1, 0x3
+    :decode_save
+    iput v1, v6, Ltv/danmaku/ijk/media/player/IjkMediaPlayer;->ijkDecodeMode:I
     .line 329
     iput-object v6, v0, Ltv/danmaku/videoplayer/core/media/ijk/IjkMediaPlayerAdapter;->mMediaPlayer:Ltv/danmaku/ijk/media/player/IMediaPlayer;
 
